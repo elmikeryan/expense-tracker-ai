@@ -1,65 +1,155 @@
-import Image from "next/image";
+'use client';
+
+import { useState, useEffect, useMemo } from 'react';
+import { Expense, ExpenseFormData, FilterOptions } from '@/types/expense';
+import { storage } from '@/lib/storage';
+import { generateId, calculateSpendingSummary, exportToCSV } from '@/lib/utils';
+import { ExpenseForm } from '@/components/ExpenseForm';
+import { ExpenseList } from '@/components/ExpenseList';
+import { SummaryCards } from '@/components/SummaryCards';
+import { FilterBar } from '@/components/FilterBar';
+import { Card, CardHeader, CardTitle } from '@/components/ui/Card';
 
 export default function Home() {
+  const [expenses, setExpenses] = useState<Expense[]>([]);
+  const [filters, setFilters] = useState<FilterOptions>({
+    category: 'All',
+    searchQuery: '',
+  });
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  useEffect(() => {
+    const loadedExpenses = storage.getExpenses();
+    setExpenses(loadedExpenses);
+    setIsLoaded(true);
+  }, []);
+
+  const handleAddExpense = (data: ExpenseFormData) => {
+    const newExpense: Expense = {
+      id: generateId(),
+      date: data.date,
+      amount: parseFloat(data.amount),
+      category: data.category,
+      description: data.description,
+      createdAt: new Date().toISOString(),
+    };
+
+    const updatedExpenses = [...expenses, newExpense];
+    setExpenses(updatedExpenses);
+    storage.saveExpenses(updatedExpenses);
+  };
+
+  const handleEditExpense = (id: string, data: ExpenseFormData) => {
+    const updatedExpenses = expenses.map(exp =>
+      exp.id === id
+        ? {
+            ...exp,
+            date: data.date,
+            amount: parseFloat(data.amount),
+            category: data.category,
+            description: data.description,
+          }
+        : exp
+    );
+
+    setExpenses(updatedExpenses);
+    storage.saveExpenses(updatedExpenses);
+  };
+
+  const handleDeleteExpense = (id: string) => {
+    const updatedExpenses = expenses.filter(exp => exp.id !== id);
+    setExpenses(updatedExpenses);
+    storage.saveExpenses(updatedExpenses);
+  };
+
+  const filteredExpenses = useMemo(() => {
+    let filtered = [...expenses];
+
+    if (filters.category && filters.category !== 'All') {
+      filtered = filtered.filter(exp => exp.category === filters.category);
+    }
+
+    if (filters.searchQuery) {
+      const query = filters.searchQuery.toLowerCase();
+      filtered = filtered.filter(
+        exp =>
+          exp.description.toLowerCase().includes(query) ||
+          exp.category.toLowerCase().includes(query)
+      );
+    }
+
+    if (filters.dateRange?.startDate) {
+      filtered = filtered.filter(exp => exp.date >= filters.dateRange!.startDate);
+    }
+
+    if (filters.dateRange?.endDate) {
+      filtered = filtered.filter(exp => exp.date <= filters.dateRange!.endDate);
+    }
+
+    return filtered.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  }, [expenses, filters]);
+
+  const summary = useMemo(() => calculateSpendingSummary(expenses), [expenses]);
+
+  const handleExport = () => {
+    exportToCSV(filteredExpenses);
+  };
+
+  if (!isLoaded) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+          <p className="mt-4 text-gray-600">Loading expenses...</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+      <div className="container mx-auto px-4 py-8 max-w-7xl">
+        <header className="mb-8">
+          <h1 className="text-4xl font-bold text-gray-900 mb-2">Expense Tracker</h1>
+          <p className="text-gray-600">Track and manage your personal expenses with ease</p>
+        </header>
+
+        <SummaryCards summary={summary} />
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+          <Card className="lg:col-span-1">
+            <CardHeader>
+              <CardTitle>Add New Expense</CardTitle>
+            </CardHeader>
+            <ExpenseForm onSubmit={handleAddExpense} />
+          </Card>
+
+          <div className="lg:col-span-2 space-y-6">
+            <FilterBar
+              filters={filters}
+              onFilterChange={setFilters}
+              onExport={handleExport}
+              expenseCount={filteredExpenses.length}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+            <div>
+              <div className="mb-4 flex items-center justify-between">
+                <h2 className="text-2xl font-bold text-gray-900">
+                  Recent Expenses
+                  <span className="ml-2 text-base font-normal text-gray-600">
+                    ({filteredExpenses.length} {filteredExpenses.length === 1 ? 'expense' : 'expenses'})
+                  </span>
+                </h2>
+              </div>
+              <ExpenseList
+                expenses={filteredExpenses}
+                onEdit={handleEditExpense}
+                onDelete={handleDeleteExpense}
+              />
+            </div>
+          </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }
