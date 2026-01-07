@@ -10,6 +10,11 @@ import { SummaryCards } from '@/components/SummaryCards';
 import { FilterBar } from '@/components/FilterBar';
 import { Card, CardHeader, CardTitle } from '@/components/ui/Card';
 
+// TODO: Implement dark mode toggle
+// - Add theme state (light/dark)
+// - Create theme context
+// - Update color classes based on theme
+
 export default function Home() {
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [filters, setFilters] = useState<FilterOptions>({
