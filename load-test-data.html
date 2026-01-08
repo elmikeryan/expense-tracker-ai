@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Load Test Expenses</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: linear-gradient(to bottom right, #EFF6FF, #E0E7FF);
+      min-height: 100vh;
+    }
+    .container {
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #1E40AF;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      color: #6B7280;
+      margin-bottom: 30px;
+    }
+    button {
+      background: #2563EB;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #1D4ED8;
+    }
+    button:disabled {
+      background: #9CA3AF;
+      cursor: not-allowed;
+    }
+    .status {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      display: none;
+    }
+    .status.success {
+      background: #D1FAE5;
+      color: #065F46;
+      border: 1px solid #10B981;
+      display: block;
+    }
+    .status.error {
+      background: #FEE2E2;
+      color: #991B1B;
+      border: 1px solid #EF4444;
+      display: block;
+    }
+    .info {
+      background: #F3F4F6;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+      border-left: 4px solid #2563EB;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin: 20px 0;
+    }
+    .stat-card {
+      background: #F9FAFB;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 24px;
+      font-weight: bold;
+      color: #1E40AF;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: #6B7280;
+      margin-top: 5px;
+    }
+    code {
+      background: #F3F4F6;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 14px;
+    }
+    .warning {
+      background: #FEF3C7;
+      border: 1px solid #F59E0B;
+      color: #92400E;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📊 Load Test Expenses</h1>
+    <p class="subtitle">Import sample expense data into your Personal Finance Manager</p>
+
+    <div class="info">
+      <strong>What this does:</strong>
+      <ul>
+        <li>Loads 50 realistic expense records</li>
+        <li>Covers all 6 categories (Food, Transportation, Entertainment, Shopping, Bills, Other)</li>
+        <li>Spans multiple months (Oct 2025 - Jan 2026)</li>
+        <li>Includes varied amounts ($8.99 - $450.00)</li>
+        <li>Perfect for testing all export features</li>
+      </ul>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-value">50</div>
+        <div class="stat-label">Total Expenses</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">$5,247</div>
+        <div class="stat-label">Total Amount</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">6</div>
+        <div class="stat-label">Categories</div>
+      </div>
+    </div>
+
+    <div class="warning">
+      ⚠️ <strong>Warning:</strong> This will replace any existing expense data in your browser's local storage.
+    </div>
+
+    <button id="loadBtn" onclick="loadTestData()">Load Test Data</button>
+    <button id="clearBtn" onclick="clearData()" style="background: #DC2626; margin-left: 10px;">Clear All Data</button>
+
+    <div id="status" class="status"></div>
+
+    <div class="info" style="margin-top: 30px;">
+      <strong>Manual Load Instructions:</strong>
+      <ol>
+        <li>Open your app in the browser (usually <code>http://localhost:3000</code>)</li>
+        <li>Open browser DevTools (F12 or Cmd+Option+I)</li>
+        <li>Go to the Console tab</li>
+        <li>Run this command:
+          <pre style="background: #1F2937; color: #F9FAFB; padding: 15px; border-radius: 8px; margin-top: 10px; overflow-x: auto;">fetch('/test-expenses.json')
+  .then(r => r.json())
+  .then(data => {
+    localStorage.setItem('expense-tracker-data', JSON.stringify(data));
+    location.reload();
+  });</pre>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <script>
+    async function loadTestData() {
+      const btn = document.getElementById('loadBtn');
+      const status = document.getElementById('status');
+
+      btn.disabled = true;
+      btn.textContent = 'Loading...';
+
+      try {
+        const response = await fetch('/test-expenses.json');
+        if (!response.ok) {
+          throw new Error('Failed to fetch test data');
+        }
+
+        const expenses = await response.json();
+
+        // Store in localStorage
+        localStorage.setItem('expense-tracker-data', JSON.stringify(expenses));
+
+        status.className = 'status success';
+        status.innerHTML = `
+          <strong>✅ Success!</strong><br>
+          Loaded ${expenses.length} test expenses into local storage.<br>
+          <a href="/" style="color: #065F46; text-decoration: underline;">Click here to reload the app</a>
+        `;
+
+        // Auto reload after 2 seconds
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 2000);
+
+      } catch (error) {
+        status.className = 'status error';
+        status.innerHTML = `
+          <strong>❌ Error:</strong><br>
+          ${error.message}<br>
+          <small>Make sure you're running the Next.js dev server and this file is accessible.</small>
+        `;
+        btn.disabled = false;
+        btn.textContent = 'Load Test Data';
+      }
+    }
+
+    function clearData() {
+      if (confirm('Are you sure you want to clear all expense data?')) {
+        localStorage.removeItem('expense-tracker-data');
+        const status = document.getElementById('status');
+        status.className = 'status success';
+        status.innerHTML = '<strong>✅ Cleared!</strong> All expense data has been removed.';
+
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 1500);
+      }
+    }
+
+    // Check if we're on the right domain
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!window.location.hostname.includes('localhost') && !window.location.hostname.includes('127.0.0.1')) {
+        const status = document.getElementById('status');
+        status.className = 'status error';
+        status.innerHTML = '<strong>⚠️ Note:</strong> This page works best when accessed through your Next.js dev server (localhost:3000).';
+      }
+    });
+  </script>
+</body>
+</html>
