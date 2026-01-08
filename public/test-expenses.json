@@ -1,0 +1,402 @@
+[
+  {
+    "id": "1704067200000-abc123",
+    "date": "2025-01-01",
+    "amount": 45.50,
+    "category": "Food",
+    "description": "Grocery shopping at Whole Foods",
+    "createdAt": "2025-01-01T10:30:00Z"
+  },
+  {
+    "id": "1704153600000-def456",
+    "date": "2025-01-02",
+    "amount": 12.99,
+    "category": "Transportation",
+    "description": "Uber ride to downtown",
+    "createdAt": "2025-01-02T15:45:00Z"
+  },
+  {
+    "id": "1704240000000-ghi789",
+    "date": "2025-01-03",
+    "amount": 89.99,
+    "category": "Entertainment",
+    "description": "Concert tickets",
+    "createdAt": "2025-01-03T18:20:00Z"
+  },
+  {
+    "id": "1704326400000-jkl012",
+    "date": "2025-01-04",
+    "amount": 156.75,
+    "category": "Shopping",
+    "description": "New running shoes at Nike",
+    "createdAt": "2025-01-04T14:10:00Z"
+  },
+  {
+    "id": "1704412800000-mno345",
+    "date": "2025-01-05",
+    "amount": 125.00,
+    "category": "Bills",
+    "description": "Electric bill - January",
+    "createdAt": "2025-01-05T09:00:00Z"
+  },
+  {
+    "id": "1704499200000-pqr678",
+    "date": "2025-01-06",
+    "amount": 22.50,
+    "category": "Food",
+    "description": "Lunch at Chipotle",
+    "createdAt": "2025-01-06T12:30:00Z"
+  },
+  {
+    "id": "1704585600000-stu901",
+    "date": "2025-01-07",
+    "amount": 8.99,
+    "category": "Other",
+    "description": "Car wash",
+    "createdAt": "2025-01-07T16:45:00Z"
+  },
+  {
+    "id": "1704672000000-vwx234",
+    "date": "2025-01-08",
+    "amount": 65.00,
+    "category": "Transportation",
+    "description": "Gas station fill-up",
+    "createdAt": "2025-01-08T08:15:00Z"
+  },
+  {
+    "id": "1704758400000-yza567",
+    "date": "2025-01-09",
+    "amount": 34.99,
+    "category": "Food",
+    "description": "Pizza delivery for dinner",
+    "createdAt": "2025-01-09T19:30:00Z"
+  },
+  {
+    "id": "1704844800000-bcd890",
+    "date": "2025-01-10",
+    "amount": 299.99,
+    "category": "Shopping",
+    "description": "Winter jacket at Patagonia",
+    "createdAt": "2025-01-10T11:20:00Z"
+  },
+  {
+    "id": "1704931200000-efg123",
+    "date": "2025-01-11",
+    "amount": 15.50,
+    "category": "Entertainment",
+    "description": "Movie tickets",
+    "createdAt": "2025-01-11T20:00:00Z"
+  },
+  {
+    "id": "1705017600000-hij456",
+    "date": "2025-01-12",
+    "amount": 78.25,
+    "category": "Food",
+    "description": "Dinner at Italian restaurant",
+    "createdAt": "2025-01-12T19:45:00Z"
+  },
+  {
+    "id": "1705104000000-klm789",
+    "date": "2025-01-13",
+    "amount": 199.99,
+    "category": "Bills",
+    "description": "Internet and cable bill",
+    "createdAt": "2025-01-13T10:00:00Z"
+  },
+  {
+    "id": "1705190400000-nop012",
+    "date": "2025-01-14",
+    "amount": 42.00,
+    "category": "Transportation",
+    "description": "Parking garage - downtown",
+    "createdAt": "2025-01-14T14:30:00Z"
+  },
+  {
+    "id": "1705276800000-qrs345",
+    "date": "2025-01-15",
+    "amount": 95.50,
+    "category": "Food",
+    "description": "Weekly groceries at Trader Joe's",
+    "createdAt": "2025-01-15T16:00:00Z"
+  },
+  {
+    "id": "1705363200000-tuv678",
+    "date": "2025-01-16",
+    "amount": 25.00,
+    "category": "Other",
+    "description": "Haircut and styling",
+    "createdAt": "2025-01-16T11:30:00Z"
+  },
+  {
+    "id": "1705449600000-wxy901",
+    "date": "2025-01-17",
+    "amount": 145.00,
+    "category": "Entertainment",
+    "description": "Spotify and Netflix subscriptions",
+    "createdAt": "2025-01-17T09:00:00Z"
+  },
+  {
+    "id": "1705536000000-zab234",
+    "date": "2025-01-18",
+    "amount": 18.75,
+    "category": "Food",
+    "description": "Coffee shop - morning meeting",
+    "createdAt": "2025-01-18T08:30:00Z"
+  },
+  {
+    "id": "1705622400000-cde567",
+    "date": "2025-01-19",
+    "amount": 67.99,
+    "category": "Shopping",
+    "description": "Books from Amazon",
+    "createdAt": "2025-01-19T15:20:00Z"
+  },
+  {
+    "id": "1705708800000-fgh890",
+    "date": "2025-01-20",
+    "amount": 32.50,
+    "category": "Transportation",
+    "description": "Taxi to airport",
+    "createdAt": "2025-01-20T06:45:00Z"
+  },
+  {
+    "id": "1705795200000-ijk123",
+    "date": "2025-12-01",
+    "amount": 112.00,
+    "category": "Food",
+    "description": "Holiday dinner at steakhouse",
+    "createdAt": "2025-12-01T19:00:00Z"
+  },
+  {
+    "id": "1705881600000-lmn456",
+    "date": "2025-12-02",
+    "amount": 450.00,
+    "category": "Bills",
+    "description": "Monthly rent payment",
+    "createdAt": "2025-12-02T10:00:00Z"
+  },
+  {
+    "id": "1705968000000-opq789",
+    "date": "2025-12-03",
+    "amount": 89.99,
+    "category": "Entertainment",
+    "description": "Video game purchase - PlayStation Store",
+    "createdAt": "2025-12-03T21:15:00Z"
+  },
+  {
+    "id": "1706054400000-rst012",
+    "date": "2025-12-04",
+    "amount": 23.99,
+    "category": "Other",
+    "description": "Office supplies from Staples",
+    "createdAt": "2025-12-04T13:40:00Z"
+  },
+  {
+    "id": "1706140800000-uvw345",
+    "date": "2025-12-05",
+    "amount": 156.50,
+    "category": "Shopping",
+    "description": "Holiday gifts at Target",
+    "createdAt": "2025-12-05T17:30:00Z"
+  },
+  {
+    "id": "1706227200000-xyz678",
+    "date": "2025-12-06",
+    "amount": 41.25,
+    "category": "Food",
+    "description": "Breakfast and lunch at cafe",
+    "createdAt": "2025-12-06T09:15:00Z"
+  },
+  {
+    "id": "1706313600000-abc901",
+    "date": "2025-12-07",
+    "amount": 75.00,
+    "category": "Transportation",
+    "description": "Monthly subway pass",
+    "createdAt": "2025-12-07T07:30:00Z"
+  },
+  {
+    "id": "1706400000000-def234",
+    "date": "2025-12-08",
+    "amount": 198.99,
+    "category": "Entertainment",
+    "description": "Annual gym membership renewal",
+    "createdAt": "2025-12-08T10:45:00Z"
+  },
+  {
+    "id": "1706486400000-ghi567",
+    "date": "2025-12-09",
+    "amount": 54.50,
+    "category": "Food",
+    "description": "Sushi takeout for two",
+    "createdAt": "2025-12-09T18:30:00Z"
+  },
+  {
+    "id": "1706572800000-jkl890",
+    "date": "2025-12-10",
+    "amount": 325.00,
+    "category": "Bills",
+    "description": "Car insurance - 6 month premium",
+    "createdAt": "2025-12-10T09:00:00Z"
+  },
+  {
+    "id": "1706659200000-mno123",
+    "date": "2025-11-01",
+    "amount": 67.89,
+    "category": "Food",
+    "description": "Thanksgiving groceries prep",
+    "createdAt": "2025-11-01T14:20:00Z"
+  },
+  {
+    "id": "1706745600000-pqr456",
+    "date": "2025-11-02",
+    "amount": 28.50,
+    "category": "Transportation",
+    "description": "Lyft to friend's house",
+    "createdAt": "2025-11-02T16:00:00Z"
+  },
+  {
+    "id": "1706832000000-stu789",
+    "date": "2025-11-03",
+    "amount": 145.00,
+    "category": "Shopping",
+    "description": "Black Friday deals - electronics",
+    "createdAt": "2025-11-03T22:00:00Z"
+  },
+  {
+    "id": "1706918400000-vwx012",
+    "date": "2025-11-04",
+    "amount": 39.99,
+    "category": "Entertainment",
+    "description": "Board games for game night",
+    "createdAt": "2025-11-04T15:30:00Z"
+  },
+  {
+    "id": "1707004800000-yza345",
+    "date": "2025-11-05",
+    "amount": 89.00,
+    "category": "Bills",
+    "description": "Cell phone bill - November",
+    "createdAt": "2025-11-05T10:00:00Z"
+  },
+  {
+    "id": "1707091200000-bcd678",
+    "date": "2025-11-06",
+    "amount": 52.75,
+    "category": "Food",
+    "description": "Thai food delivery",
+    "createdAt": "2025-11-06T19:45:00Z"
+  },
+  {
+    "id": "1707177600000-efg901",
+    "date": "2025-11-07",
+    "amount": 16.99,
+    "category": "Other",
+    "description": "Pet supplies - dog food",
+    "createdAt": "2025-11-07T13:15:00Z"
+  },
+  {
+    "id": "1707264000000-hij234",
+    "date": "2025-11-08",
+    "amount": 234.50,
+    "category": "Shopping",
+    "description": "Winter clothes shopping",
+    "createdAt": "2025-11-08T16:40:00Z"
+  },
+  {
+    "id": "1707350400000-klm567",
+    "date": "2025-11-09",
+    "amount": 45.00,
+    "category": "Transportation",
+    "description": "Airport shuttle service",
+    "createdAt": "2025-11-09T05:30:00Z"
+  },
+  {
+    "id": "1707436800000-nop890",
+    "date": "2025-11-10",
+    "amount": 127.99,
+    "category": "Entertainment",
+    "description": "Museum annual membership",
+    "createdAt": "2025-11-10T11:00:00Z"
+  },
+  {
+    "id": "1707523200000-qrs123",
+    "date": "2025-10-15",
+    "amount": 78.50,
+    "category": "Food",
+    "description": "Weekly meal prep groceries",
+    "createdAt": "2025-10-15T17:00:00Z"
+  },
+  {
+    "id": "1707609600000-tuv456",
+    "date": "2025-10-16",
+    "amount": 165.00,
+    "category": "Bills",
+    "description": "Water and sewage bill - quarterly",
+    "createdAt": "2025-10-16T09:30:00Z"
+  },
+  {
+    "id": "1707696000000-wxy789",
+    "date": "2025-10-17",
+    "amount": 32.99,
+    "category": "Entertainment",
+    "description": "Book club book purchase",
+    "createdAt": "2025-10-17T14:20:00Z"
+  },
+  {
+    "id": "1707782400000-zab012",
+    "date": "2025-10-18",
+    "amount": 98.75,
+    "category": "Shopping",
+    "description": "Kitchen appliances - blender",
+    "createdAt": "2025-10-18T12:45:00Z"
+  },
+  {
+    "id": "1707868800000-cde345",
+    "date": "2025-10-19",
+    "amount": 27.50,
+    "category": "Food",
+    "description": "Bagels and coffee - weekend brunch",
+    "createdAt": "2025-10-19T10:30:00Z"
+  },
+  {
+    "id": "1707955200000-fgh678",
+    "date": "2025-10-20",
+    "amount": 55.00,
+    "category": "Transportation",
+    "description": "Car maintenance - oil change",
+    "createdAt": "2025-10-20T08:00:00Z"
+  },
+  {
+    "id": "1708041600000-ijk901",
+    "date": "2025-10-21",
+    "amount": 14.99,
+    "category": "Other",
+    "description": "Greeting cards and stamps",
+    "createdAt": "2025-10-21T15:10:00Z"
+  },
+  {
+    "id": "1708128000000-lmn234",
+    "date": "2025-10-22",
+    "amount": 189.00,
+    "category": "Bills",
+    "description": "Credit card payment",
+    "createdAt": "2025-10-22T09:00:00Z"
+  },
+  {
+    "id": "1708214400000-opq567",
+    "date": "2025-10-23",
+    "amount": 43.25,
+    "category": "Food",
+    "description": "Sandwich shop lunch meeting",
+    "createdAt": "2025-10-23T12:15:00Z"
+  },
+  {
+    "id": "1708300800000-rst890",
+    "date": "2025-10-24",
+    "amount": 276.99,
+    "category": "Shopping",
+    "description": "Home office furniture - desk chair",
+    "createdAt": "2025-10-24T16:30:00Z"
+  }
+]
