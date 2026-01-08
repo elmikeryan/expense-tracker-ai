@@ -3,11 +3,12 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Expense, ExpenseFormData, FilterOptions } from '@/types/expense';
 import { storage } from '@/lib/storage';
-import { generateId, calculateSpendingSummary, exportToCSV } from '@/lib/utils';
+import { generateId, calculateSpendingSummary } from '@/lib/utils';
 import { ExpenseForm } from '@/components/ExpenseForm';
 import { ExpenseList } from '@/components/ExpenseList';
 import { SummaryCards } from '@/components/SummaryCards';
 import { FilterBar } from '@/components/FilterBar';
+import { ExportModal } from '@/components/ExportModal';
 import { Card, CardHeader, CardTitle } from '@/components/ui/Card';
 
 // TODO: Implement dark mode toggle
@@ -22,6 +23,7 @@ export default function Home() {
     searchQuery: '',
   });
   const [isLoaded, setIsLoaded] = useState(false);
+  const [isExportModalOpen, setIsExportModalOpen] = useState(false);
 
   useEffect(() => {
     const loadedExpenses = storage.getExpenses();
@@ -96,8 +98,12 @@ export default function Home() {
 
   const summary = useMemo(() => calculateSpendingSummary(expenses), [expenses]);
 
-  const handleExport = () => {
-    exportToCSV(filteredExpenses);
+  const handleOpenExportModal = () => {
+    setIsExportModalOpen(true);
+  };
+
+  const handleCloseExportModal = () => {
+    setIsExportModalOpen(false);
   };
 
   if (!isLoaded) {
@@ -133,7 +139,7 @@ export default function Home() {
             <FilterBar
               filters={filters}
               onFilterChange={setFilters}
-              onExport={handleExport}
+              onExport={handleOpenExportModal}
               expenseCount={filteredExpenses.length}
             />
 
@@ -155,6 +161,13 @@ export default function Home() {
           </div>
         </div>
       </div>
+
+      {/* Advanced Export Modal */}
+      <ExportModal
+        isOpen={isExportModalOpen}
+        onClose={handleCloseExportModal}
+        expenses={expenses}
+      />
     </div>
   );
 }
